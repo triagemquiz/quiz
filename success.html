@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Resultado da Triagem</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+<h2>Resultado da Triagem Educativa</h2>
+<div id="resultado"></div>
+
+<div class="alert">
+Este resultado é apenas educativo e não representa diagnóstico médico.
+</div>
+</div>
+
+<script>
+const r = Number(localStorage.getItem("resultadoQuiz"));
+let texto = "";
+
+if (r <= 10) {
+  texto = "Poucos sinais observados. Continue acompanhando o desenvolvimento.";
+} else if (r <= 20) {
+  texto = "Sinais moderados observados. Atenção e observação são recomendadas.";
+} else {
+  texto = "Sinais elevados observados. Considerar orientação profissional pode ser útil.";
+}
+
+document.getElementById("resultado").innerText = texto;
+</script>
+</body>
+</html>
